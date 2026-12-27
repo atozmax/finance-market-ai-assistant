@@ -12,16 +12,36 @@ from __future__ import annotations
 import asyncio
 from datetime import datetime
 import json
+import csv
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
 from mcp import Client
 from mcp.types import TextContent
 
-MCP_URL = os.environ.get("DIVAR_MCP_URL", "http://127.0.0.1:3001/mcp")
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.utils.times import get_now_timestamp_string
+
+MCP_URL = os.environ.get("DIVAR_MCP_URL", "http://127.0.0.1:3001/mcp")
 EVIDENCE_FILE = ROOT / "reports" / "working_evidence.json"
+CSV_FILE = ROOT / "reports" / "working_evidence.csv"
+CSV_FIELDS = [
+    "checked_at",
+    "mcp_url",
+    "server_name",
+    "server_version",
+    "reachable",
+    "tool_names",
+    "tool_name",
+    "arguments",
+    "is_error",
+    "result_type",
+]
 
 
 def tool_text(result: Any) -> str:
@@ -43,6 +63,40 @@ def to_jsonable(value: Any) -> Any:
     if hasattr(value, "model_dump"):
         return value.model_dump(mode="json")
     return value
+
+
+def csv_cell(value: Any) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False)
+    return str(value)
+
+
+def write_evidence_csv(evidence: dict[str, Any]) -> None:
+    server_info = evidence.get("server_info") or {}
+    tool_names = evidence.get("tool_names") or []
+    checked_at = evidence.get("latetst_called_timestamp", "")
+    rows = evidence.get("tool_calls") or [{}]
+
+    with CSV_FILE.open("w", encoding="utf-8", newline="") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=CSV_FIELDS)
+        writer.writeheader()
+        for call in rows:
+            writer.writerow(
+                {
+                    "checked_at": checked_at,
+                    "mcp_url": MCP_URL,
+                    "server_name": csv_cell(server_info.get("name")),
+                    "server_version": csv_cell(server_info.get("version")),
+                    "reachable": "true" if server_info else "false",
+                    "tool_names": csv_cell(tool_names),
+                    "tool_name": csv_cell(call.get("tool_name")),
+                    "arguments": csv_cell(call.get("arguments")),
+                    "is_error": csv_cell(call.get("is_error")),
+                    "result_type": csv_cell(call.get("result_type")),
+                }
+            )
 
 
 def record_tool_call(tool_name: str, arguments: dict[str, Any], result: Any) -> dict[str, Any]:
@@ -129,11 +183,15 @@ async def main() -> None:
                     )
 
     EVIDENCE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with EVIDENCE_FILE.open("w", encoding="utf-8") as f:
-        working_evidence["latetst_called_timestamp"] = datetime.now().isoformat()
-        json.dump(working_evidence, f, ensure_ascii=False, indent=2)
-    print(f"\nWrote evidence to {EVIDENCE_FILE}")
+    working_evidence["latetst_called_timestamp"] = get_now_timestamp_string()
 
+    with EVIDENCE_FILE.open("w", encoding="utf-8") as f:
+        json.dump(working_evidence, f, ensure_ascii=False, indent=2)
+
+    write_evidence_csv(working_evidence)
+
+    print(f"\nWrote evidence to {EVIDENCE_FILE}")
+    print(f"Wrote CSV evidence to {CSV_FILE}")
 
 if __name__ == "__main__":
     asyncio.run(main())

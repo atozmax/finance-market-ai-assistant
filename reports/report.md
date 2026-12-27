@@ -90,7 +90,10 @@ Search metadata from the tool result:
 
 ## Command log
 
-Captured stdout from `uv run python scripts/check_divar_mcp.py`:
+Captured stdout from 
+```bash 
+uv run python scripts/check_divar_mcp.py
+```
 
 ```text
 Connecting to http://127.0.0.1:3001/mcp
