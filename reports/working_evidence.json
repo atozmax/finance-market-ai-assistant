@@ -1,0 +1,858 @@
+{
+  "server_info": {
+    "name": "divar-mcp",
+    "title": null,
+    "version": "0.11.0",
+    "description": null,
+    "website_url": null,
+    "icons": null
+  },
+  "tool_names": [
+    "divar_suggest",
+    "search_ads",
+    "ad_details",
+    "get_ads_batch",
+    "compare_ads",
+    "find_best_value",
+    "market_price"
+  ],
+  "tool_calls": [
+    {
+      "tool_name": "divar_suggest",
+      "arguments": {
+        "query": "دستبند طلا",
+        "city": "tehran"
+      },
+      "is_error": false,
+      "result_type": "complete",
+      "structured_content": null,
+      "tool_call_result": {
+        "query": "دستبند طلا",
+        "city_id": "1",
+        "city_resolved": true,
+        "city_ids_used": [
+          "1"
+        ],
+        "city_count": 1177,
+        "city_matches": [],
+        "cities": [
+          {
+            "name": "tehran",
+            "id": "1"
+          },
+          {
+            "name": "karaj",
+            "id": "2"
+          },
+          {
+            "name": "mashhad",
+            "id": "3"
+          },
+          {
+            "name": "isfahan",
+            "id": "4"
+          },
+          {
+            "name": "tabriz",
+            "id": "5"
+          },
+          {
+            "name": "shiraz",
+            "id": "6"
+          },
+          {
+            "name": "ahvaz",
+            "id": "7"
+          },
+          {
+            "name": "qom",
+            "id": "8"
+          },
+          {
+            "name": "kermanshah",
+            "id": "9"
+          },
+          {
+            "name": "urmia",
+            "id": "10"
+          },
+          {
+            "name": "zahedan",
+            "id": "11"
+          },
+          {
+            "name": "rasht",
+            "id": "12"
+          },
+          {
+            "name": "kerman",
+            "id": "13"
+          },
+          {
+            "name": "arak",
+            "id": "15"
+          },
+          {
+            "name": "yazd",
+            "id": "16"
+          },
+          {
+            "name": "ardabil",
+            "id": "17"
+          },
+          {
+            "name": "bandarabbas",
+            "id": "18"
+          },
+          {
+            "name": "qazvin",
+            "id": "19"
+          },
+          {
+            "name": "zanjan",
+            "id": "20"
+          },
+          {
+            "name": "gorgan",
+            "id": "21"
+          },
+          {
+            "name": "sari",
+            "id": "22"
+          },
+          {
+            "name": "abadan",
+            "id": "24"
+          },
+          {
+            "name": "bushehr",
+            "id": "25"
+          },
+          {
+            "name": "khorramabad",
+            "id": "27"
+          },
+          {
+            "name": "sanandaj",
+            "id": "28"
+          },
+          {
+            "name": "najafabad",
+            "id": "31"
+          },
+          {
+            "name": "ilam",
+            "id": "32"
+          },
+          {
+            "name": "birjand",
+            "id": "34"
+          },
+          {
+            "name": "semnan",
+            "id": "35"
+          },
+          {
+            "name": "shahrekord",
+            "id": "36"
+          },
+          {
+            "name": "yasuj",
+            "id": "38"
+          },
+          {
+            "name": "bojnurd",
+            "id": "39"
+          },
+          {
+            "name": "amol",
+            "id": "663"
+          },
+          {
+            "name": "babol",
+            "id": "664"
+          },
+          {
+            "name": "hamedan",
+            "id": "14"
+          },
+          {
+            "name": "khomeyni-shahr",
+            "id": "1747"
+          }
+        ],
+        "cities_note": "These are the 36 most-requested cities, not the full set: Divar has 1177 and they all resolve by name, slug or id. Read divar://cities for the whole list.",
+        "category_count": 236,
+        "categories": [
+          {
+            "slug": "vehicles",
+            "title": "vehicles",
+            "hint": "cars, motorcycles"
+          },
+          {
+            "slug": "cars",
+            "title": "cars",
+            "hint": "pride, peugeot 206/207, dena, tiba"
+          },
+          {
+            "slug": "light",
+            "title": "light cars",
+            "hint": "same as cars - the filter-capable leaf"
+          },
+          {
+            "slug": "motorcycles",
+            "title": "motorcycles",
+            "hint": "honda, benelli"
+          },
+          {
+            "slug": "real-estate",
+            "title": "real estate",
+            "hint": "buy, sell, deposit and rent homes"
+          },
+          {
+            "slug": "apartment-rent",
+            "title": "apartment rent",
+            "hint": "deposit (rahn), monthly rent, sqm, rooms, amenities, building facts"
+          },
+          {
+            "slug": "house-villa-rent",
+            "title": "house and villa rent",
+            "hint": "rent a house/villa: sqm, rooms, deposit, rent, parking, building facts"
+          },
+          {
+            "slug": "apartment-sell",
+            "title": "apartment buy/sell",
+            "hint": "buy a home: sqm, rooms, price, price per sqm, deed type, parking/elevator, building facts"
+          },
+          {
+            "slug": "house-villa-sell",
+            "title": "house and villa buy",
+            "hint": "buy house/villa: sqm, rooms, price, price per sqm, deed type, parking (no elevator/floor)"
+          },
+          {
+            "slug": "office-sell",
+            "title": "office buy",
+            "hint": "office buy: sqm, rooms, price per sqm, age, floor, parking/elevator"
+          },
+          {
+            "slug": "office-rent",
+            "title": "office rent",
+            "hint": "office rent: sqm, rooms, deposit, rent, age, floor, parking/elevator"
+          },
+          {
+            "slug": "commercial-sell",
+            "title": "commercial buy",
+            "hint": "office/shop/land buy: sqm and price per sqm everywhere; seller type and sort; leaf-specific extras via category_filters"
+          },
+          {
+            "slug": "electronic-devices",
+            "title": "electronics",
+            "hint": "phones, computers, audio-video"
+          },
+          {
+            "slug": "mobile-phones",
+            "title": "mobile phones",
+            "hint": "iphone, samsung, xiaomi"
+          },
+          {
+            "slug": "laptops",
+            "title": "laptops",
+            "hint": "asus, lenovo, hp"
+          },
+          {
+            "slug": "furniture",
+            "title": "furniture",
+            "hint": "sofa, table, bedroom set"
+          },
+          {
+            "slug": "piano-keyboard",
+            "title": "piano and keyboard",
+            "hint": "piano, guitar, violin"
+          },
+          {
+            "slug": "jobs",
+            "title": "jobs and hiring",
+            "hint": "job ads, employer, job seeker"
+          },
+          {
+            "slug": "transportation",
+            "title": "transport jobs",
+            "hint": "driver, delivery, logistics work"
+          }
+        ],
+        "categories_note": "These are 19 common entry points, not the taxonomy: Divar has 236 categories. Use category_matches for what the wording matched, verticals for the 10 top-level ones, or read divar://categories for the whole tree.",
+        "category_matches": [
+          {
+            "slug": "computer-and-it",
+            "name": "رایانه و فناوری اطلاعات",
+            "path": [
+              "استخدام و کاریابی",
+              "رایانه و فناوری اطلاعات"
+            ]
+          }
+        ],
+        "verticals": [
+          {
+            "slug": "community",
+            "name": "اجتماعی"
+          },
+          {
+            "slug": "electronic-devices",
+            "name": "کالای دیجیتال"
+          },
+          {
+            "slug": "home-kitchen",
+            "name": "خانه و آشپزخانه"
+          },
+          {
+            "slug": "jobs",
+            "name": "استخدام و کاریابی"
+          },
+          {
+            "slug": "leisure-hobbies",
+            "name": "سرگرمی و فراغت"
+          },
+          {
+            "slug": "personal",
+            "name": "وسایل شخصی"
+          },
+          {
+            "slug": "real-estate",
+            "name": "املاک"
+          },
+          {
+            "slug": "services",
+            "name": "خدمات"
+          },
+          {
+            "slug": "tools-materials-equipment",
+            "name": "تجهیزات و صنعتی"
+          },
+          {
+            "slug": "vehicles",
+            "name": "وسایل نقلیه"
+          }
+        ],
+        "guessed_category": null,
+        "category_filters": {
+          "apartment-rent": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "min_credit_toman",
+            "max_credit_toman",
+            "min_rent_toman",
+            "max_rent_toman",
+            "seller_type",
+            "parking",
+            "elevator",
+            "warehouse",
+            "balcony",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_floor",
+            "max_floor",
+            "rebuilt",
+            "min_building_floors",
+            "max_building_floors",
+            "min_units_per_floor",
+            "max_units_per_floor",
+            "building_direction",
+            "cooling_system",
+            "heating_system",
+            "floor_type",
+            "toilet",
+            "warm_water_provider"
+          ],
+          "house-villa-rent": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "min_credit_toman",
+            "max_credit_toman",
+            "min_rent_toman",
+            "max_rent_toman",
+            "seller_type",
+            "parking",
+            "balcony",
+            "warehouse",
+            "rebuilt",
+            "min_building_age_years",
+            "max_building_age_years",
+            "building_direction",
+            "cooling_system",
+            "heating_system",
+            "floor_type",
+            "toilet",
+            "warm_water_provider"
+          ],
+          "office-rent": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "min_credit_toman",
+            "max_credit_toman",
+            "min_rent_toman",
+            "max_rent_toman",
+            "seller_type",
+            "parking",
+            "elevator",
+            "warehouse",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_floor",
+            "max_floor"
+          ],
+          "shop-rent": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "min_credit_toman",
+            "max_credit_toman",
+            "min_rent_toman",
+            "max_rent_toman",
+            "seller_type"
+          ],
+          "commercial-rent": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "min_credit_toman",
+            "max_credit_toman",
+            "min_rent_toman",
+            "max_rent_toman",
+            "seller_type"
+          ],
+          "industry-agriculture-business-rent": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "min_credit_toman",
+            "max_credit_toman",
+            "min_rent_toman",
+            "max_rent_toman",
+            "seller_type",
+            "min_building_age_years",
+            "max_building_age_years"
+          ],
+          "residential-rent": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "parking",
+            "warehouse",
+            "balcony",
+            "min_credit_toman",
+            "max_credit_toman",
+            "min_rent_toman",
+            "max_rent_toman",
+            "seller_type"
+          ],
+          "apartment-sell": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "parking",
+            "elevator",
+            "warehouse",
+            "balcony",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_floor",
+            "max_floor",
+            "min_building_floors",
+            "max_building_floors",
+            "min_units_per_floor",
+            "max_units_per_floor",
+            "rebuilt",
+            "toilet",
+            "building_direction",
+            "cooling_system",
+            "heating_system",
+            "floor_type",
+            "warm_water_provider",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman",
+            "deed_type"
+          ],
+          "house-villa-sell": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "parking",
+            "warehouse",
+            "balcony",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "rebuilt",
+            "toilet",
+            "building_direction",
+            "cooling_system",
+            "heating_system",
+            "floor_type",
+            "warm_water_provider",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman",
+            "deed_type"
+          ],
+          "residential-sell": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "parking",
+            "warehouse",
+            "balcony",
+            "seller_type",
+            "sort",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "commercial-sell": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "seller_type",
+            "sort",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "office-sell": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "parking",
+            "elevator",
+            "warehouse",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_floor",
+            "max_floor",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "shop-sell": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "plot-old": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "seller_type",
+            "sort",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "industry-agriculture-business-sell": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "real-estate": [
+            "seller_type"
+          ],
+          "light": [
+            "sort",
+            "min_mileage_km",
+            "max_mileage_km",
+            "exchange",
+            "brand_model",
+            "seller_type",
+            "color",
+            "fuel_type",
+            "gearbox",
+            "chassis_status",
+            "body_status",
+            "motor_status",
+            "brand_model_manufacturer_origin",
+            "min_insurance_months",
+            "max_insurance_months",
+            "installment",
+            "min_model_year",
+            "max_model_year",
+            "body_type"
+          ],
+          "vehicles": [
+            "exchange",
+            "sort"
+          ],
+          "motorcycles": [
+            "exchange",
+            "sort"
+          ],
+          "mobile-phones": [
+            "brand_model",
+            "condition",
+            "min_storage_gb",
+            "max_storage_gb",
+            "min_ram_gb",
+            "max_ram_gb",
+            "color",
+            "sim_slots",
+            "installment",
+            "seller_type",
+            "exchange",
+            "sort",
+            "originality"
+          ],
+          "mobile-tablet": [
+            "condition",
+            "seller_type",
+            "exchange",
+            "sort"
+          ],
+          "electronic-devices": [
+            "seller_type",
+            "exchange",
+            "sort"
+          ],
+          "computers": [
+            "seller_type",
+            "exchange",
+            "sort"
+          ],
+          "laptops": [
+            "seller_type",
+            "exchange",
+            "sort"
+          ],
+          "cars": [
+            "sort",
+            "min_mileage_km",
+            "max_mileage_km",
+            "exchange",
+            "brand_model",
+            "seller_type",
+            "color",
+            "fuel_type",
+            "gearbox",
+            "chassis_status",
+            "body_status",
+            "motor_status",
+            "brand_model_manufacturer_origin",
+            "min_insurance_months",
+            "max_insurance_months",
+            "installment",
+            "min_model_year",
+            "max_model_year",
+            "body_type"
+          ],
+          "apartment-sale": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "parking",
+            "elevator",
+            "warehouse",
+            "balcony",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_floor",
+            "max_floor",
+            "min_building_floors",
+            "max_building_floors",
+            "min_units_per_floor",
+            "max_units_per_floor",
+            "rebuilt",
+            "toilet",
+            "building_direction",
+            "cooling_system",
+            "heating_system",
+            "floor_type",
+            "warm_water_provider",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman",
+            "deed_type"
+          ],
+          "house-villa-sale": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "parking",
+            "warehouse",
+            "balcony",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "rebuilt",
+            "toilet",
+            "building_direction",
+            "cooling_system",
+            "heating_system",
+            "floor_type",
+            "warm_water_provider",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman",
+            "deed_type"
+          ],
+          "residential-sale": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "parking",
+            "warehouse",
+            "balcony",
+            "seller_type",
+            "sort",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "commercial-sale": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "seller_type",
+            "sort",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "office-sale": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "parking",
+            "elevator",
+            "warehouse",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_floor",
+            "max_floor",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "shop-sale": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ],
+          "industry-agriculture-business-sale": [
+            "min_size_sqm",
+            "max_size_sqm",
+            "rooms",
+            "seller_type",
+            "sort",
+            "min_building_age_years",
+            "max_building_age_years",
+            "min_price_per_sqm_toman",
+            "max_price_per_sqm_toman"
+          ]
+        },
+        "filter_help": "Universal search_ads inputs: query, city/cities, category, districts, min/max_price_toman, only_photo, only_video, pages, limit, page. Per-category and alias inputs are listed in category_filters (e.g. sort, exchange, seller_type, rooms, credit/rent, building facts, price per sqm, deed_type, car/phone specs). Anything a leaf cannot carry comes back in filters_not_applied. See inputSchema.",
+        "neighbourhoods": [],
+        "attribution": "Data comes from Divar's public web listings. Prices and availability change constantly and some ads are already sold - always confirm on divar.ir before contacting anyone. This server is not affiliated with or endorsed by Divar."
+      }
+    },
+    {
+      "tool_name": "search_ads",
+      "arguments": {
+        "query": "دستبند طلا",
+        "city": "tehran",
+        "category": "jewelry",
+        "max_price_toman": 50000000,
+        "limit": 3
+      },
+      "is_error": false,
+      "result_type": "complete",
+      "structured_content": null,
+      "tool_call_result": {
+        "city_ids_used": [
+          "1"
+        ],
+        "items": [
+          {
+            "token": "waxEIW8K",
+            "title": "دستبند چرم و طلا  شیک ، خاص و  متفاوت",
+            "price_toman": 24000000,
+            "negotiable": false,
+            "price_is_placeholder": false,
+            "price_placeholder_kind": null,
+            "price_note": null,
+            "district": "شهرک ولیعصر شمالی",
+            "city": "تهران",
+            "time_ago": "۱ ساعت پیش در شهرک ولیعصر شمالی",
+            "image_count": 5,
+            "has_chat": true,
+            "badges": [],
+            "has_video": false,
+            "url": "https://divar.ir/v/waxEIW8K",
+            "thumbnail": "https://s100.divarcdn.com/static/photo/neda/webp_thumbnail/-aqLmQeqxfhzFYpVNtZkZQ/ad40e1f0-2bfd-4f6c-9baf-b318d7771772.webp",
+            "deposit_toman": null
+          },
+          {
+            "token": "waxg19Y0",
+            "title": "دستبند طلا  لاو کاتیر نو نو",
+            "price_toman": 25000000,
+            "negotiable": false,
+            "price_is_placeholder": false,
+            "price_placeholder_kind": null,
+            "price_note": null,
+            "district": "حکیمیه",
+            "city": "تهران",
+            "time_ago": "۴ ساعت پیش در حکیمیه",
+            "image_count": 2,
+            "has_chat": true,
+            "badges": [],
+            "has_video": false,
+            "url": "https://divar.ir/v/waxg19Y0",
+            "thumbnail": "https://s100.divarcdn.com/static/photo/neda/webp_thumbnail/RVDpfEkYvg14wJDmF2SEBg/3985ea9b-6432-4dc6-ba7e-fc7de47c2437.webp",
+            "deposit_toman": null
+          },
+          {
+            "token": "waxIFvxq",
+            "title": "دستبند طلای بند چرم مشکی مردانه",
+            "price_toman": 4000000,
+            "negotiable": false,
+            "price_is_placeholder": false,
+            "price_placeholder_kind": null,
+            "price_note": null,
+            "district": "سلسبیل جنوبی",
+            "city": "تهران",
+            "time_ago": "۴ ساعت پیش در سلسبیل جنوبی",
+            "image_count": 2,
+            "has_chat": true,
+            "badges": [],
+            "has_video": false,
+            "url": "https://divar.ir/v/waxIFvxq",
+            "thumbnail": "https://s100.divarcdn.com/static/photo/neda/webp_thumbnail/p9RM0YavgPur950-rI6F-w/ca3492a9-2d64-42aa-b80e-efb11c541204.webp",
+            "deposit_toman": null
+          }
+        ],
+        "returned": 3,
+        "candidates": 24,
+        "page": 1,
+        "has_next_page": true,
+        "note": "More pages exist - call again with page+1.",
+        "placeholder_price_ads": 1,
+        "placeholder_price_kinds": [
+          "typed_thousand"
+        ],
+        "placeholder_price_note": "1 of the 24 ad(s) this search scanned are priced with a placeholder, not an asking price - see price_is_placeholder / price_note on each card that carries one, and price_reading for the same finding as evidence (what fired, how strong it is, and the numbers it was judged against). The count covers everything the call scanned - with `pages` above 1 that is wider than the cards returned, which `returned` and `candidates` state. They stay in the list because they are real listings (dealers list cars this way to invite نقد و اقساط), but their price_toman is not a number to compare or budget with. Whether to read such an ad as a product to chase is the caller's call - nothing here was hidden or ranked away.",
+        "attribution": "Data comes from Divar's public web listings. Prices and availability change constantly and some ads are already sold - always confirm on divar.ir before contacting anyone. This server is not affiliated with or endorsed by Divar."
+      }
+    }
+  ],
+  "latetst_called_timestamp": "2026-12-27T23:29:35.476768"
+}

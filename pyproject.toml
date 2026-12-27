@@ -1,0 +1,22 @@
+[project]
+name = "finance-market-ai-assistant"
+version = "0.1.0"
+description = "Persian gold and currency assistant with RAG, MCP, FastAPI, and Docker"
+authors = [
+    { name = "Amirhossein Zare", email = "73912042+atozmax@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "httpx>=0.29.0",
+    "lxml>=6.2.1",
+    "mcp>=2.4.1",
+    "trafilatura>=2.4.0",
+]
+
+[project.scripts]
+finance-market-ai-assistant = "finance_market_ai_assistant:main"
+
+[build-system]
+requires = ["uv_build>=0.13.16,<0.14.0"]
+build-backend = "uv_build"
