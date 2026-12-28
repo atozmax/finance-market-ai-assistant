@@ -80,7 +80,6 @@ Each tick runs `crawl_and_store()` from `src/ingestion/crawler.py`. That crawl s
 
 Leave this process running if you want the schedule to keep firing. Closing the terminal stops the jobs. Start Qdrant and create the collections before you start the scheduler.
 
-
 ## Ensure Collections are registered
 
 Start local Qdrant first:
