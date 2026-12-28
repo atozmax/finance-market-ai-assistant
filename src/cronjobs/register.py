@@ -1,8 +1,6 @@
 """Register in-process cron jobs, similar to node-cron.
 
-This file only registers the scheduler. Job bodies are added later.
-
-Run later:
+Run:
     uv run python src/cronjobs/register.py
 """
 
@@ -19,16 +17,16 @@ if str(SRC_DIR) not in sys.path:
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 from apscheduler.triggers.cron import CronTrigger
+from ingestion.crawler import crawl_and_store
 from utils.times import get_now_timestamp_string
-
 
 TIMEZONE = "Asia/Tehran"
 DEFAULT_CRAWL_CRON = "*/1 * * * *"
 
 
-def placeholder_job() -> None:
-    """Temporary job body. Replace this in a later step."""
-    print(f"{get_now_timestamp_string()} - cron job registered; job body not implemented yet")
+def crawl_job() -> None:
+    print(f"{get_now_timestamp_string()} - starting crawl_sources")
+    crawl_and_store()
 
 
 def register_job(
@@ -42,6 +40,8 @@ def register_job(
         CronTrigger.from_crontab(cron_expr, timezone=TIMEZONE),
         id=job_id,
         replace_existing=True,
+        max_instances=1,
+        coalesce=True,
     )
 
 
@@ -49,7 +49,7 @@ def register_jobs() -> BlockingScheduler:
     scheduler = BlockingScheduler(timezone=TIMEZONE)
     register_job(
         scheduler,
-        placeholder_job,
+        crawl_job,
         DEFAULT_CRAWL_CRON,
         job_id="crawl_sources",
     )
